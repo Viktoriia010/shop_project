@@ -22,7 +22,7 @@ function App() {
       image: "https://bsimg.nl/images/sony-wh-1000xm5-zwart_7.png/WIN8Gb7DvXpXeG2UMKxhDUdvlUw%3D/fit-in/365x365/filters%3Aformat%28png%29%3Aupscale%28%29",
       price: 4200,
       discountPercent: 0,
-      liked: true,
+      liked: false,
       rating: 4.8,
       reviewsNumber: 340,
     },

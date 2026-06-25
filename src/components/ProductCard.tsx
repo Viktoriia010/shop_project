@@ -6,19 +6,47 @@ import commentImg from "../assets/comment.png"
 import redHeart from "../assets/red-heart.png"
 import heart from "../assets/heart.png"
 import star from "../assets/star.svg";
+import {useState} from "react";
 
 function ProductCard(props:{product:ProductCardType}){
     const basket :BasketButtonType = {
         image:basketImg,
     }
+    const[liked, setLiked] = useState(() => {
+        const selected = JSON.parse(
+            localStorage.getItem("selected") || "[]"
+        );
+
+        return selected.includes(props.product.id);
+    });
+
+
+    function likeProduct(){
+        const selected = JSON.parse(localStorage.getItem(`selected`)||"[]")
+
+        const newLiked = !liked;
+        setLiked(newLiked);
+
+        if (newLiked) {
+            selected.push(props.product.id);
+        } else {
+            const updated = selected.filter((id: number) => id !== props.product.id);
+
+            localStorage.setItem("selected", JSON.stringify(updated));
+            return;
+        }
+
+        localStorage.setItem("selected", JSON.stringify(selected));
+    }
+
 
     return(<div className="flex flex-col  rounded-lg border border-gray-200 bg-white shadow-md p-4 hover:shadow-xl transition-shadow">
                 <div className="relative flex h-56 items-center justify-center">
                 <img  className="max-h-full max-w-full object-contain" src={props.product.image} alt="product"/>
 
 
-                <button className="absolute right-2 top-2 p-1 bg-white/70 rounded-md">
-                    <img className="h-6 w-6 cursor-pointer" src={props.product.liked? redHeart:heart} alt="heart"/>
+                <button className="absolute right-2 top-2 p-1 bg-white/70 rounded-md" onClick={likeProduct}>
+                    <img className="h-6 w-6 cursor-pointer" src={liked? redHeart:heart} alt="heart"/>
                 </button>
                 </div>
 
@@ -69,7 +97,7 @@ function ProductCard(props:{product:ProductCardType}){
                             )}
                         </div>
 
-                        <BasketButton btn={basket} />
+                        <BasketButton btn={basket} productId={props.product.id} />
                     </div>
     </div>
 
