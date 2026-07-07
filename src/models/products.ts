@@ -1,0 +1,66 @@
+import type {ProductCardType} from "../types/ProductCardType.ts";
+
+const products: ProductCardType[] = [
+    {
+        id: 1,
+        title: "Бездротові навушники-вкладиші",
+        image: "https://sony.scene7.com/is/image/sonyglobalsolutions/WF-1000XM6(E6)_Platinum%20Silver?$primaryshotPreset$&fmt=png-alpha",
+        price: 2500,
+        discountPercent: 10,
+        liked: false,
+        rating: 3,
+        reviewsNumber: 120,
+
+    },
+    {
+        id: 2,
+        title: "Bluetooth навушники Sony",
+        image: "https://bsimg.nl/images/sony-wh-1000xm5-zwart_7.png/WIN8Gb7DvXpXeG2UMKxhDUdvlUw%3D/fit-in/365x365/filters%3Aformat%28png%29%3Aupscale%28%29",
+        price: 4200,
+        discountPercent: 0,
+        liked: false,
+        rating: 4.8,
+        reviewsNumber: 340,
+    },
+    {
+        id: 3,
+        title: "Смартфон Samsung Galaxy S24",
+        image: "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTxSt7CHp4nmLlw1UkviV7gWMEZxmMpZRyU5EwuIXceECuq8Cw1SKtylScfDD4mXNPSJzv6lAQ_Fsag_OfBqlTTLgC-0c9AiI3y6_cCW4hhg48pViS3xCnBPjuFDml5GiM3bMTVOHI&usqp=CAc",
+        price: 35999,
+        discountPercent: 10,
+        liked: false,
+        rating: 4.9,
+        reviewsNumber: 528,
+    },
+    {
+        id: 4,
+        title: "Комп'ютер Apple iMac 24",
+        image: "https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/imac-24-blue-selection-hero-202310",
+        price: 64999,
+        discountPercent: 5,
+        liked: false,
+        rating: 4.9,
+        reviewsNumber: 184,
+    },
+    {
+        id: 5,
+        title: "Смарт-годинник Apple Watch Series 10",
+        image: "https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/s10-case-unselect-gallery-1-202409",
+        price: 18999,
+        discountPercent: 15,
+        liked: false,
+        rating: 4.8,
+        reviewsNumber: 412,
+    },
+    {
+        id: 6,
+        title: "Смарт-годинник Samsung Galaxy Watch7",
+        image: "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-watch7.jpg",
+        price: 11999,
+        discountPercent: 0,
+        liked: false,
+        rating: 4.7,
+        reviewsNumber: 267,
+    },
+];
+export default products;
