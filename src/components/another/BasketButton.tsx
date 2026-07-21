@@ -1,10 +1,15 @@
-import type {BasketButtonType} from "../types/BasketButtonType.ts";
+import type {BasketButtonType} from "@/types/BasketButtonType.ts";
+
+type BasketProduct = {
+    id: number;
+    amount: number;
+};
 
 function BasketButton(props:{btn:BasketButtonType, productId: number;}) {
 
     function addToBasket(){
-        const basketProducts = JSON.parse(localStorage.getItem(`basketProducts`)||"[]")
-        const obj = basketProducts.find((product:any) => product.id === props.productId);
+        const basketProducts : BasketProduct[] = JSON.parse(localStorage.getItem(`basketProducts`)||"[]")
+        const obj = basketProducts.find(product => product.id === props.productId);
         if(obj){
             obj.amount +=1;
         }

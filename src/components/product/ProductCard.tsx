@@ -1,11 +1,11 @@
-import type {ProductCardType} from "../types/ProductCardType.ts";
-import BasketButton from "./BasketButton.tsx";
-import type {BasketButtonType} from "../types/BasketButtonType.ts";
-import basketImg from "../assets/basket.png"
-import commentImg from "../assets/comment.png"
-import redHeart from "../assets/red-heart.png"
-import heart from "../assets/heart.png"
-import star from "../assets/star.svg";
+import type {ProductCardType} from "@/types/ProductCardType.ts";
+import BasketButton from "../another/BasketButton.tsx";
+import type {BasketButtonType} from "@/types/BasketButtonType.ts";
+import basketImg from "../../assets/basket.png"
+import commentImg from "../../assets/comment.png"
+import redHeart from "../../assets/red-heart.png"
+import heart from "../../assets/heart.png"
+import star from "../../assets/star.svg";
 import {useState} from "react";
 
 function ProductCard(props:{product:ProductCardType}){
@@ -57,6 +57,7 @@ function ProductCard(props:{product:ProductCardType}){
                                 <img
                                     key={index}
                                     src={star}
+                                    alt="star"
                                     className={`w-2.5 h-2.5 ${
                                         index < Math.floor(props.product.rating)
                                             ? "brightness-100"

@@ -1,5 +1,5 @@
-import ProductCard from "./ProductCard";
-import { useProducts } from "../hooks/useProducts.ts";
+import ProductCard from "./ProductCard.tsx";
+import { useProducts } from "@/hooks/useProducts.ts";
 
 const ProductsList = () => {
     const { products } = useProducts();

@@ -1,6 +1,6 @@
 import {type Dispatch, type SetStateAction, useRef, useState} from "react";
 import type {FormEvent} from "react";
-import type {ProductCardType} from "../types/ProductCardType.ts";
+import type {ProductCardType} from "@/types/ProductCardType.ts";
 
 type Props = {
     products: ProductCardType[];
