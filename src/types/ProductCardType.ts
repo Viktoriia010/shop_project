@@ -9,3 +9,4 @@ export type ProductCardType = {
     rating: number,
     reviewsNumber: number,
 }
+

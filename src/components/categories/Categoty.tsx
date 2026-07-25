@@ -1,12 +1,16 @@
 import type { CategoryType } from "@/types/CategoryType";
 
+type Props = {
+    category: CategoryType;
+    onClick: (category: CategoryType) => void;
+};
 
-const Category = ({ category }: {category:CategoryType}) => {
+const Category = ({ category, onClick }: Props) => {
     const imageUrl = import.meta.env.VITE_PATH_TO_SERVER+
         import.meta.env.VITE_PATH_TO_IMAGE_CATEGORIES+'/'+category.url;
 
     return (
-        <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-md transition hover:shadow-xl">
+        <div onClick={() => onClick(category)} className="cursor-pointer overflow-hidden rounded-xl border border-gray-200 bg-white shadow-md transition hover:shadow-xl">
             <img
                 src={imageUrl}
                 alt={category.name}
