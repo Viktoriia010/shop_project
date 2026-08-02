@@ -6,6 +6,7 @@ import type {ProductType} from "@/types/ProductType.ts";
 import ProductCard from "@/components/product/ProductCard.tsx";
 import {mapProductToCard} from "@/components/product/mapProductToCard.ts";
 import CategorySearchForm from "@/components/categories/CategorySearchForm.tsx";
+import Pagination from "@/components/another/Pagination.tsx";
 
 const CategoriesList = () => {
     const URL = import.meta.env.VITE_PATH_TO_SERVER+import.meta.env.VITE_PATH_TO_API+'category'+'/tree'; //
@@ -15,8 +16,18 @@ const CategoriesList = () => {
     const [products, setProducts] = useState<ProductType[]>([]);
     const [pageName, setPageName] = useState("Categories");
     const [searchResults, setSearchResults] = useState<CategoryType[]>([]);
+    const [currentPage, setCurrentPage] = useState(1);
+
+    const itemsPerPage = 8;
+    const totalPages = Math.ceil(currentCategories.length / itemsPerPage);
+
+    const paginatedCategories = currentCategories.slice(
+        (currentPage - 1) * itemsPerPage,
+        currentPage * itemsPerPage
+    );
 
     const handleCategoryClick = async (category: CategoryType) => {
+        setCurrentPage(1);
         setSearchResults([]);
         setPageName(category.name);
         if (category.children.length > 0) {
@@ -39,7 +50,7 @@ const CategoriesList = () => {
             .then((res) => res.json())
             .then((data: CategoryType[]) => {
                 setCategories(data);
-                // setTree(data);
+                setCurrentPage(1);
                 setCurrentCategories(data);
             });
     }, []);
@@ -77,7 +88,7 @@ const CategoriesList = () => {
                 </div>
             ) : currentCategories.length > 0 ? (
                 <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                    {currentCategories.map(category => (
+                    {paginatedCategories.map(category => (
                         <Category
                             key={category.id}
                             category={category}
@@ -96,6 +107,14 @@ const CategoriesList = () => {
                 </div>
             )}
         </div>
+            {searchResults.length === 0 &&
+                currentCategories.length > itemsPerPage && (
+                    <Pagination
+                        currentPage={currentPage}
+                        totalPages={totalPages}
+                        onPageChange={setCurrentPage}
+                    />
+                )}
         </div>
     );
 };
