@@ -6,7 +6,7 @@ import './App.css'
 //  import SearchForm from "./components/another/SearchForm.tsx";
 // import {useProducts} from "./hooks/useProducts.ts";
 // import { useState} from "react";
-import {RouterProvider} from "react-router";
+import {RouterProvider} from "react-router-dom";
 import {routes} from "@/routes.tsx";
 // import CategoriesList from "@/components/categories/CategoriesList.tsx";
 
