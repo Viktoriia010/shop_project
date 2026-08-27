@@ -1,18 +1,21 @@
-import {useEffect, useState} from "react";
+import { useState} from "react";
+// import { useLoaderData } from "react-router-dom";
 import type { CategoryType } from "@/types/CategoryType";
 import Category from "@/components/categories/Categoty.tsx";
-import {useCategories} from "@/hooks/useCategories.ts";
+// import {useCategories} from "@/hooks/useCategories.ts";
 import type {ProductType} from "@/types/ProductType.ts";
 import ProductCard from "@/components/product/ProductCard.tsx";
 import {mapProductToCard} from "@/components/product/mapProductToCard.ts";
 import CategorySearchForm from "@/components/categories/CategorySearchForm.tsx";
 import Pagination from "@/components/another/Pagination.tsx";
+import {useLoaderData} from "react-router-dom";
 
 const CategoriesList = () => {
-    const URL = import.meta.env.VITE_PATH_TO_SERVER+import.meta.env.VITE_PATH_TO_API+'category'+'/tree'; //
-    const { categories,setCategories } = useCategories();
+    // const URL = import.meta.env.VITE_PATH_TO_SERVER+import.meta.env.VITE_PATH_TO_API+'category'+'/tree'; //
+    const categories = useLoaderData() as CategoryType[];
+    // const { categories,setCategories } = useCategories();
 
-    const [currentCategories, setCurrentCategories] = useState<CategoryType[]>([]);
+    const [currentCategories, setCurrentCategories] = useState<CategoryType[]>(categories);
     const [products, setProducts] = useState<ProductType[]>([]);
     const [pageName, setPageName] = useState("Categories");
     const [searchResults, setSearchResults] = useState<CategoryType[]>([]);
@@ -45,15 +48,15 @@ const CategoriesList = () => {
         setCurrentCategories([]);
     };
 
-    useEffect(() => {
-        fetch(URL)
-            .then((res) => res.json())
-            .then((data: CategoryType[]) => {
-                setCategories(data);
-                setCurrentPage(1);
-                setCurrentCategories(data);
-            });
-    }, []);
+    // useEffect(() => {
+    //     fetch(URL)
+    //         .then((res) => res.json())
+    //         .then((data: CategoryType[]) => {
+    //             setCategories(data);
+    //             setCurrentPage(1);
+    //             setCurrentCategories(data);
+    //         });
+    // }, []);
 
     if (currentCategories.length === 0 && products.length === 0  &&
         searchResults.length === 0) {
