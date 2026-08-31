@@ -1,8 +1,16 @@
 import { NavLink } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
+import Modal from "@/components/another/Modal.tsx";
+import {useState} from "react";
+import {LoginPage} from "@/pages/LoginPage.tsx";
+import {RegisterPage} from "@/pages/RegisterPage.tsx";
 
 const Menu = () => {
     const { isAuthenticated, logout } = useAuth();
+    const [modal, setModal] = useState<"login" | "register" | null>(null);
+
+
+    const closeModal = () => setModal(null);
 
     const linkClass = ({ isActive }: { isActive: boolean }) =>
         `transition-colors duration-200 whitespace-nowrap ${
@@ -60,19 +68,27 @@ const Menu = () => {
                         </>
                     ) : (
                         <>
-                            <NavLink
-                                to="/login"
-                                className="whitespace-nowrap text-white/70 transition-colors hover:text-white"
-                            >
-                                Увійти
-                            </NavLink>
 
-                            <NavLink
-                                to="/register"
-                                className="whitespace-nowrap text-white/70 transition-colors hover:text-white"
-                            >
-                                Реєстрація
-                            </NavLink>
+                            <button className="whitespace-nowrap border-0 bg-transparent p-0 text-sm text-white/70 transition-colors hover:text-white"
+                                        onClick={() => setModal("login")}>Увійти</button>
+                            <Modal open={modal !== null}
+                                   closeModal={closeModal}>
+                                {modal === "login" && (
+                                          <LoginPage
+                                    onRegister={() => setModal("register")}/>
+                            )}
+                            </Modal>
+
+
+                            <button className="whitespace-nowrap border-0 bg-transparent p-0 text-sm text-white/70 transition-colors hover:text-white"
+                                    onClick={() => setModal("register")}>Реєстрація</button>
+                            <Modal open={modal !== null}
+                                   closeModal={closeModal}
+                            >{modal === "register" && (
+                                <RegisterPage
+                                    onRegister={() => setModal("login")}/>
+                            )}
+                            </Modal>
                         </>
                     )}
                 </div>

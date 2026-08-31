@@ -2,7 +2,12 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { customFetch } from '../api/customFetch';
 
-export const RegisterPage = () => {
+type LoginPageProps = {
+    onRegister: () => void;
+};
+
+
+export const RegisterPage = ({ onRegister }: LoginPageProps) => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [confirmPassword, setConfirmPassword] = useState('');
@@ -39,21 +44,12 @@ export const RegisterPage = () => {
     };
 
     return (
-        <div className="min-h-[calc(100vh-64px)] flex items-center justify-center bg-gray-100 px-4">
+        <div className="w-full">
 
             <form
                 onSubmit={handleSubmit}
                 className="
-                    w-full
-                    max-w-md
-                    rounded-lg
-                    border
-                    border-gray-200
-                    bg-white
-                    p-6
-                    shadow-md
-                    transition-shadow
-                    hover:shadow-xl
+                   w-full p-8
                 "
             >
 
@@ -199,7 +195,7 @@ export const RegisterPage = () => {
 
                     <button
                         type="button"
-                        onClick={() => navigate('/login')}
+                        onClick={onRegister}
                         className="
                             font-medium
                             text-gray-700
