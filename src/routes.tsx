@@ -8,6 +8,7 @@ import Error from "@/components/another/Error.tsx";
 import {DashboardPage} from "@/pages/DashboardPage.tsx";
 import CreateCategory from "@/components/categories/CreateCategory.tsx";
 import Category from "@/utils/Category.ts";
+import CreateProduct from "@/components/product/CreateProduct.tsx";
 
 
 export  const  routes = createBrowserRouter([
@@ -18,7 +19,13 @@ export  const  routes = createBrowserRouter([
         children:[
             {
                 index:true,
-                element: <ProductPage/>
+                element: (
+                    <>
+                        <ProductPage/>
+                        <CreateProduct/>
+                    </>
+                ),
+                loader: Category.GetCategoriesTree
             },
             {
                 path: '/categories',
@@ -53,11 +60,11 @@ export  const  routes = createBrowserRouter([
             // //     element:  <LoginPage/>
             // //
             // // },
-            // // {
-            // //     path: '/register',
-            // //     element:  <RegisterPage/>
-            // //
-            // // },
+            // {
+            //     path: '/register',
+            //     element:  <RegisterPage/>
+            //
+            // },
             {
                 path: '/dashboard',
                 element:  <DashboardPage/>

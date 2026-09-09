@@ -1,29 +1,32 @@
-import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { customFetch } from '../api/customFetch';
 import {useAuth} from "@/hooks/useAuth.ts";
+import {type SubmitHandler, useForm} from "react-hook-form";
 
 type LoginPageProps = {
     onRegister: () => void;
 };
 
+type LogInFormData = {
+    email: string;
+    password: string;
+};
+
+
 export const LoginPage = ({ onRegister }: LoginPageProps) => {
-    const [email, setEmail] = useState('');
-    const [password, setPassword] = useState('');
     const { login } = useAuth();
     const navigate = useNavigate();
+    const {register, handleSubmit, formState: {errors}} = useForm<LogInFormData>();
 
-
-    const handleSubmit = async (e: React.FormEvent) => {
-        e.preventDefault();
+    const onSubmit: SubmitHandler<LogInFormData> = async (data) => {
         try {
             const response = await customFetch('Auth/authentication', {
                 method: 'POST',
-                body: JSON.stringify({email, password}),
+                body: JSON.stringify(data),
             });
             if (!response.ok) throw new Error('Login failed');
-            const data = await response.json();
-            login(data.accessToken);
+            const responseData  = await response.json();
+            login(responseData .accessToken);
             navigate('/dashboard');
         }
         catch (err)
@@ -37,7 +40,7 @@ export const LoginPage = ({ onRegister }: LoginPageProps) => {
         <div className="w-full">
 
                     <form
-                        onSubmit={handleSubmit}
+                        onSubmit={handleSubmit(onSubmit)}
                         className="w-full p-8"
                     >
                         {/* Заголовок */}
@@ -63,18 +66,29 @@ export const LoginPage = ({ onRegister }: LoginPageProps) => {
                             <input
                                 id="email"
                                 type="email"
-                                value={email}
-                                onChange={(e) => setEmail(e.target.value)}
+                                {...register('email', {
+                                    required: 'Email є обовʼязковим',
+                                    pattern: {
+                                        value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                                        message: 'Введіть коректний email',
+                                    },
+                                })}
                                 placeholder="your@email.com"
-                                required
+
                                 className="w-full rounded-lg border border-neutral-300 px-4 py-3 text-neutral-700 outline-none transition focus:border-neutral-600 focus:ring-2 focus:ring-neutral-200"
                             />
+                            {errors.email && (
+                                <p className="mt-1 text-sm text-red-500">
+                                    {errors.email.message}
+                                </p>
+                            )}
                         </div>
                         {/* Password */}
                         <div className="mb-6">
                             <label
                                 htmlFor="password"
                                 className="block mb-2 text-sm font-semibold text-neutral-700"
+
                             >
                                 Пароль
                             </label>
@@ -82,12 +96,21 @@ export const LoginPage = ({ onRegister }: LoginPageProps) => {
                             <input
                                 id="password"
                                 type="password"
-                                value={password}
-                                onChange={(e) => setPassword(e.target.value)}
                                 placeholder="Введіть пароль"
-                                required
+                                {...register('password', {
+                                    required: 'Пароль є обовʼязковим',
+                                    minLength: {
+                                        value: 6,
+                                        message: 'Пароль повинен містити мінімум 6 символів',
+                                    },
+                                })}
                                 className="w-full rounded-lg border border-neutral-300 px-4 py-3 text-neutral-700 outline-none transition focus:border-neutral-600 focus:ring-2 focus:ring-neutral-200"
                             />
+                            {errors.password && (
+                                <p className="mt-1 text-sm text-red-500">
+                                    {errors.password.message}
+                                </p>
+                            )}
                         </div>
 
                         {/* Кнопка */}

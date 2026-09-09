@@ -1,68 +1,65 @@
-import { useState } from "react";
-import type {SubmitEvent} from "react";
 import type {CategoryType} from "@/types/CategoryType.ts";
 import {useCategories} from "@/hooks/useCategories.ts";
+import {useAuth} from "@/hooks/useAuth.ts";
+import {useForm} from "react-hook-form";
+
+type CategoryFormData = {
+    name: string;
+    slug: string;
+    image:FileList;
+    parentId: number|null;
+};
 
 const CreateCategory = () => {
+    const { isAuthenticated, isAdmin, isModerator, role } = useAuth();
     const { categories, setCategories } = useCategories();
 
-    const [name, setName] = useState("");
-    const [slug, setSlug] = useState("");
-    const [image, setImage] = useState<File | null>(null);
-    const [parentId, setParentId] = useState<number|null>(null);
+    const { register, handleSubmit, reset, formState: { errors }, } = useForm<CategoryFormData>({ defaultValues: { name: "", slug: "", parentId: null, }, });
 
 
     const URL =
         import.meta.env.VITE_PATH_TO_SERVER +
         import.meta.env.VITE_PATH_TO_API +
         "category";
+    console.log({
+        isAuthenticated,
+        role,
+        isAdmin,
+        isModerator
+    });
+    if (!isAuthenticated || (!isAdmin && !isModerator)) {
+        return null;
+    }
 
-
-    const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
-        e.preventDefault();
-
-
+    const onSubmit = async (data: CategoryFormData) => {
         const formData = new FormData();
 
-        formData.append("name", name);
-        formData.append("slug", slug);
-
-        if (image) {
-            formData.append("image", image);
+        formData.append("name", data.name);
+        formData.append("slug", data.slug);
+        if (data.image?.length > 0) {
+            formData.append("image", data.image[0]);
         }
-
-        if (parentId !== null) {
-            formData.append("parentId", parentId.toString());
+        if (data.parentId !== null) {
+            formData.append("parentId", data.parentId.toString());
         }
-
-        fetch(URL, {
-            method: "POST",
-            body: formData,
-        })
-            .then(async (res) => {
-            const data = await res.json();
-
+        try {
+            const res = await fetch(URL, { method: "POST", body: formData, });
+            const result = await res.json();
             if (!res.ok) {
-                throw new Error(JSON.stringify(data));
+                throw new Error(JSON.stringify(result));
             }
-
-            return data;
-        })
-            .then((data: CategoryType) => {
-                setCategories([...categories, data]);
-                console.log(data);
-                setName("");
-                setSlug("");
-                setImage(null);
-                setParentId(null);
-            })
-            .catch((err) => console.error(err));
+            setCategories([...categories, result as CategoryType]);
+            console.log(result);
+            reset();
+        } catch (error) {
+            console.error(error);
+        }
     };
 
     return (
         <div className="min-h-screen bg-gray-100 flex items-center justify-center py-10">
             <form
-                onSubmit={handleSubmit}
+                onSubmit={handleSubmit(onSubmit)}
                 className="w-full max-w-2xl overflow-hidden rounded-xl bg-white shadow-xl  mx-5"
             >
                 <div className="bg-[#3f3f3f] px-8 py-6">
@@ -82,11 +79,13 @@ const CreateCategory = () => {
                         </label>
                         <input
                             type="text"
-                            value={name}
-                            onChange={(e) => setName(e.target.value)}
                             placeholder="Laptops"
-                            className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none transition focus:border-red-600 focus:ring-2 focus:ring-red-200"
-                        />
+                            {...register("name",
+                                { required: "Category name is required", }
+                            )}
+                            className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none transition focus:border-red-600 focus:ring-2 focus:ring-red-200" />
+                        {errors.name && (
+                            <p className="mt-1 text-sm text-red-600"> {errors.name.message} </p> )}
                     </div>
 
                     <div>
@@ -95,11 +94,14 @@ const CreateCategory = () => {
                         </label>
                         <input
                             type="text"
-                            value={slug}
-                            onChange={(e) => setSlug(e.target.value)}
                             placeholder="laptops"
+                            {...register("slug",
+                                { required: "Category slug is required", }
+                            )}
                             className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none transition focus:border-red-600 focus:ring-2 focus:ring-red-200"
                         />
+                        {errors.slug && (
+                            <p className="mt-1 text-sm text-red-600"> {errors.slug.message} </p> )}
                     </div>
 
                     <div>
@@ -108,17 +110,14 @@ const CreateCategory = () => {
                         </label>
                         <input
                             type="number"
-                            value={parentId ?? ""}
-                            onChange={(e) =>
-                                setParentId(
-                                    e.target.value === ""
-                                        ? null
-                                        : Number(e.target.value)
-                                )
-                            }
                             placeholder="Optional"
+                            {...register("parentId", {
+                                setValueAs: (value) => value === "" ? null : Number(value)
+                            })}
                             className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none transition focus:border-red-600 focus:ring-2 focus:ring-red-200"
                         />
+                        {errors.parentId && (
+                            <p className="mt-1 text-sm text-red-600"> {errors.parentId.message} </p> )}
                     </div>
 
                     <div>
@@ -129,13 +128,12 @@ const CreateCategory = () => {
                         <input
                             type="file"
                             accept="image/*"
-                            onChange={(e) => {
-                                if (e.target.files) {
-                                    setImage(e.target.files[0]);
-                                }
-                            }}
+                            {...register("image",
+                            )}
                             className="block w-full cursor-pointer rounded-lg border border-gray-300 bg-gray-50 p-3 file:mr-4 file:rounded-md file:border-0 file:bg-red-600 file:px-4 file:py-2 file:text-white hover:file:bg-red-700 "
                         />
+                        {errors.image && (
+                            <p className="mt-1 text-sm text-red-600"> {errors.image.message} </p> )}
                     </div>
 
                     <button

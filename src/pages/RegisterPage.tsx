@@ -1,33 +1,42 @@
-import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { customFetch } from '../api/customFetch';
+import {type SubmitHandler, useForm} from "react-hook-form";
 
 type LoginPageProps = {
     onRegister: () => void;
 };
 
+type RegisterFormData = {
+    email: string;
+    password: string;
+    confirmPassword: string;
+};
+
 
 export const RegisterPage = ({ onRegister }: LoginPageProps) => {
-    const [email, setEmail] = useState('');
-    const [password, setPassword] = useState('');
-    const [confirmPassword, setConfirmPassword] = useState('');
+    // const [email, setEmail] = useState('');
+    // const [password, setPassword] = useState('');
+    // const [confirmPassword, setConfirmPassword] = useState('');
 
     const navigate = useNavigate();
 
-    const handleSubmit = async (e: React.FormEvent) => {
-        e.preventDefault();
+    const{register, handleSubmit,watch, formState: { errors }, } = useForm<RegisterFormData>();
 
-        if (password !== confirmPassword) {
-            alert('Паролі не співпадають');
-            return;
-        }
+
+    const onSubmit: SubmitHandler<RegisterFormData> = async (data) =>{
+        // e.preventDefault();
+        //
+        // if (password !== confirmPassword) {
+        //     alert('Паролі не співпадають');
+        //     return;
+        // }
 
         try {
             const response = await customFetch('Auth/register', {
                 method: 'POST',
                 body: JSON.stringify({
-                    email,
-                    password,
+                    email: data.email,
+                    password: data.password,
                 }),
             });
 
@@ -47,7 +56,7 @@ export const RegisterPage = ({ onRegister }: LoginPageProps) => {
         <div className="w-full">
 
             <form
-                onSubmit={handleSubmit}
+                onSubmit={handleSubmit(onSubmit)}
                 className="
                    w-full p-8
                 "
@@ -77,9 +86,13 @@ export const RegisterPage = ({ onRegister }: LoginPageProps) => {
                         id="email"
                         type="email"
                         placeholder="example@gmail.com"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        required
+                        {...register('email', {
+                            required: 'Email є обовʼязковим',
+                            pattern: {
+                                value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                                message: 'Введіть коректний email',
+                            },
+                        })}
                         className="
                             w-full
                             rounded-md
@@ -97,6 +110,11 @@ export const RegisterPage = ({ onRegister }: LoginPageProps) => {
                             focus:ring-gray-200
                         "
                     />
+                    {errors.email && (
+                        <p className="mt-1 text-sm text-red-500">
+                            {errors.email.message}
+                        </p>
+                    )}
                 </div>
 
                 {/* Пароль */}
@@ -112,9 +130,13 @@ export const RegisterPage = ({ onRegister }: LoginPageProps) => {
                         id="password"
                         type="password"
                         placeholder="Введіть пароль"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        required
+                        {...register('password', {
+                            required: 'Пароль є обовʼязковим',
+                            minLength: {
+                                value: 6,
+                                message: 'Пароль повинен містити мінімум 6 символів',
+                            },
+                        })}
                         className="
                             w-full
                             rounded-md
@@ -132,6 +154,11 @@ export const RegisterPage = ({ onRegister }: LoginPageProps) => {
                             focus:ring-gray-200
                         "
                     />
+                    {errors.password && (
+                        <p className="mt-1 text-sm text-red-500">
+                            {errors.password.message}
+                        </p>
+                    )}
                 </div>
 
                 {/* Підтвердження пароля */}
@@ -146,10 +173,11 @@ export const RegisterPage = ({ onRegister }: LoginPageProps) => {
                     <input
                         id="confirmPassword"
                         type="password"
-                        placeholder="Повторіть пароль"
-                        value={confirmPassword}
-                        onChange={(e) => setConfirmPassword(e.target.value)}
-                        required
+                        {...register('confirmPassword', {
+                            required: 'Пароль є обовʼязковим',
+                            validate: (value) =>
+                                value === watch('password') || 'Паролі не співпадають',
+                        })}
                         className="
                             w-full
                             rounded-md
@@ -167,6 +195,11 @@ export const RegisterPage = ({ onRegister }: LoginPageProps) => {
                             focus:ring-gray-200
                         "
                     />
+                    {errors.confirmPassword && (
+                        <p className="mt-1 text-sm text-red-500">
+                            {errors.confirmPassword.message}
+                        </p>
+                    )}
                 </div>
 
                 {/* Кнопка */}
@@ -213,3 +246,81 @@ export const RegisterPage = ({ onRegister }: LoginPageProps) => {
         </div>
     );
 };
+// import { useForm, type SubmitHandler } from "react-hook-form";
+//
+// type RegisterFormData = {
+//     email: string;
+//     password: string;
+//     confirmPassword: string;
+// };
+// export default function Register() {
+//     const {
+//         register,
+//         handleSubmit,
+//         watch,
+//         formState: { errors },
+//     } = useForm<RegisterFormData>({
+//         defaultValues: {
+//             email: "test@gmail.com",
+//             password: "",
+//             confirmPassword: "",
+//         },
+//     });
+//
+//     const onSubmit: SubmitHandler<RegisterFormData> = (data) => {
+//         console.log(data);
+//     };
+//
+//     const validateEmail = (value: string) => {
+//         return value.length === 12 || "Email must be at least 12 characters long";
+//     };
+//     return (
+//         <>
+//             <form onSubmit={handleSubmit(onSubmit)}>
+//                 <label htmlFor="email">Email:</label>
+//
+//                 <input
+//                     type="email"
+//                     {...register("email", {
+//                         required: "Email is required",
+//                         validate: validateEmail,
+//                     })}
+//                 />
+//                 {errors.email && (
+//                     <span style={{ color: "red" }}>{errors.email.message}</span>
+//                 )}
+//                 <br />
+//                 <label htmlFor="password">Password:</label>
+//
+//                 <input
+//                     type="password"
+//                     {...register("password", {
+//                         required: "Password is required",
+//                         minLength: {
+//                             value: 6,
+//                             message: "Password must be at least 6 characters long",
+//                         },
+//                     })}
+//                 />
+//                 {errors.password && (
+//                     <span style={{ color: "red" }}>{errors.password.message}</span>
+//                 )}
+//                 <br />
+//                 <label htmlFor="confirmPassword">Confirm Password:</label>
+//                 <input
+//                     type="password"
+//                     {...register("confirmPassword", {
+//                         required: "Confirm Password is required",
+//                     })}
+//                 />
+//                 {errors.confirmPassword && (
+//                     <span style={{ color: "red" }}>{errors.confirmPassword.message}</span>
+//                 )}
+//                 <br />
+//                 <button type="submit">Register</button>
+//             </form>
+//             {/* {errors && console.log(errors)} */}
+//             Data: {watch("email")}
+//         </>
+//     );
+// }

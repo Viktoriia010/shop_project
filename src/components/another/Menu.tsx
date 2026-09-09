@@ -3,6 +3,7 @@ import { useAuth } from "@/hooks/useAuth";
 import Modal from "@/components/another/Modal.tsx";
 import {useState} from "react";
 import {LoginPage} from "@/pages/LoginPage.tsx";
+// import RegisterPage from "@/pages/RegisterPage.tsx";
 import {RegisterPage} from "@/pages/RegisterPage.tsx";
 
 const Menu = () => {
@@ -82,6 +83,7 @@ const Menu = () => {
 
                             <button className="whitespace-nowrap border-0 bg-transparent p-0 text-sm text-white/70 transition-colors hover:text-white"
                                     onClick={() => setModal("register")}>Реєстрація</button>
+
                             <Modal open={modal !== null}
                                    closeModal={closeModal}
                             >{modal === "register" && (
