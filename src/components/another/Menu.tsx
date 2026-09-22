@@ -1,17 +1,32 @@
 import { NavLink } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import Modal from "@/components/another/Modal.tsx";
-import {useState} from "react";
+import {useEffect, useState} from "react";
 import {LoginPage} from "@/pages/LoginPage.tsx";
 // import RegisterPage from "@/pages/RegisterPage.tsx";
 import {RegisterPage} from "@/pages/RegisterPage.tsx";
+import basket from "@/assets/basket.png"
+
+import BasketModal from "@/components/another/BasketModal.tsx";
 
 const Menu = () => {
     const { isAuthenticated, logout } = useAuth();
     const [modal, setModal] = useState<"login" | "register" | null>(null);
-
+    const [basketOpen, setBasketOpen] = useState(false);
 
     const closeModal = () => setModal(null);
+
+    useEffect(() => {
+        const openLogin = () => {
+            setModal("login");
+        };
+
+        window.addEventListener("openLoginModal", openLogin);
+
+        return () => {
+            window.removeEventListener("openLoginModal", openLogin);
+        };
+    }, []);
 
     const linkClass = ({ isActive }: { isActive: boolean }) =>
         `transition-colors duration-200 whitespace-nowrap ${
@@ -51,6 +66,14 @@ const Menu = () => {
 
                 {/* Авторизація */}
                 <div className="md:absolute md:right-4 flex items-center gap-3 text-sm">
+                    <button onClick={() => setBasketOpen(true)}>
+                        <img className="h-7 w-7 invert cursor-pointer" src={basket} alt="basket" />
+                    </button>
+
+                    <BasketModal
+                        open={basketOpen}
+                        closeModal={() => setBasketOpen(false)}
+                    />
                     {isAuthenticated ? (
                         <>
                             <NavLink
@@ -69,27 +92,36 @@ const Menu = () => {
                         </>
                     ) : (
                         <>
+                            <button
+                                className="whitespace-nowrap border-0 bg-transparent p-0 text-sm text-white/70 transition-colors hover:text-white"
+                                onClick={() => setModal("login")}
+                            >
+                                Увійти
+                            </button>
 
-                            <button className="whitespace-nowrap border-0 bg-transparent p-0 text-sm text-white/70 transition-colors hover:text-white"
-                                        onClick={() => setModal("login")}>Увійти</button>
-                            <Modal open={modal !== null}
-                                   closeModal={closeModal}>
+                            <button
+                                className="whitespace-nowrap border-0 bg-transparent p-0 text-sm text-white/70 transition-colors hover:text-white"
+                                onClick={() => setModal("register")}
+                            >
+                                Реєстрація
+                            </button>
+
+                            <Modal
+                                open={modal !== null}
+                                closeModal={closeModal}
+                            >
                                 {modal === "login" && (
-                                          <LoginPage
-                                    onRegister={() => setModal("register")}/>
-                            )}
-                            </Modal>
+                                    <LoginPage
+                                        onRegister={() => setModal("register")}
+                                    />
+                                )}
 
+                                {modal === "register" && (
+                                    <RegisterPage
+                                        onRegister={() => setModal("login")}
+                                    />
+                                )}
 
-                            <button className="whitespace-nowrap border-0 bg-transparent p-0 text-sm text-white/70 transition-colors hover:text-white"
-                                    onClick={() => setModal("register")}>Реєстрація</button>
-
-                            <Modal open={modal !== null}
-                                   closeModal={closeModal}
-                            >{modal === "register" && (
-                                <RegisterPage
-                                    onRegister={() => setModal("login")}/>
-                            )}
                             </Modal>
                         </>
                     )}

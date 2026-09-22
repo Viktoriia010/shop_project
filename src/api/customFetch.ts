@@ -17,7 +17,8 @@ async function refreshAccessToken(): Promise<string | null> {
         return newAccessToken;
     } catch (error) {
         localStorage.removeItem('accessToken');
-        window.location.href = '/login';
+        window.dispatchEvent(new Event("openLoginModal"));
+        // window.location.href = '/login';
         return null;
     }
 }

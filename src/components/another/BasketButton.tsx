@@ -1,23 +1,18 @@
 import type {BasketButtonType} from "@/types/BasketButtonType.ts";
-
-type BasketProduct = {
-    id: number;
-    amount: number;
-};
+import {useDispatch} from "react-redux";
+import {addToCart} from "@/redux/slices/basketSlice.ts";
 
 function BasketButton(props:{btn:BasketButtonType, productId: number;}) {
 
-    function addToBasket(){
-        const basketProducts : BasketProduct[] = JSON.parse(localStorage.getItem(`basketProducts`)||"[]")
-        const obj = basketProducts.find(product => product.id === props.productId);
-        if(obj){
-            obj.amount +=1;
-        }
-        else{
-            basketProducts.push({id: props.productId, amount: 1 });
-        }
+    const dispatch = useDispatch();
 
-        localStorage.setItem("basketProducts", JSON.stringify(basketProducts));
+    function addToBasket() {
+        dispatch(
+            addToCart({
+                id: props.productId,
+                amount: 1,
+            })
+        );
     }
 
     return(    <button className="flex h-10 w-10 items-center justify-center rounded-lg bg-red-600 hover:bg-red-400 transition-colors duration-300 cursor-pointer"
