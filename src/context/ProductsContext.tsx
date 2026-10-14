@@ -1,10 +1,9 @@
 import { createContext } from "react";
-import type { ProductCardType } from "../types/ProductCardType";
+import type { ProductType } from "@/types/ProductType.ts";
 
 export type ProductsContextType = {
-    products: ProductCardType[];
-    setProducts: (products: ProductCardType[]) => void;
+    products: ProductType[];
+    setProducts: (products: ProductType[]) => void;
 };
 
-export const ProductsContext =
-    createContext<ProductsContextType | null>(null);
+export const ProductsContext = createContext<ProductsContextType | null>(null);

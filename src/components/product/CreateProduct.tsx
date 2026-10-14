@@ -1,10 +1,10 @@
 
 import { useProducts } from "@/hooks/useProducts";
-import type { ProductCardType } from "@/types/ProductCardType";
 import { useAuth } from "@/hooks/useAuth.ts";
 import { useForm } from "react-hook-form";
 import type {CategoryType} from "@/types/CategoryType.ts";
 import {useLoaderData} from "react-router-dom";
+import type {ProductType} from "@/types/ProductType.ts";
 
 type CreateProductFormData = {
     name: string;
@@ -82,7 +82,7 @@ const CreateProduct = () => {
                 throw new Error(JSON.stringify(result));
             }
 
-            setProducts([...products, result as ProductCardType]);
+            setProducts([...products, result as ProductType]);
 
             console.log(result);
             reset();

@@ -9,6 +9,7 @@ import {DashboardPage} from "@/pages/DashboardPage.tsx";
 import CreateCategory from "@/components/categories/CreateCategory.tsx";
 import Category from "@/utils/Category.ts";
 import CreateProduct from "@/components/product/CreateProduct.tsx";
+import {Categories} from "@/components/categories/Categories.tsx";
 
 
 export  const  routes = createBrowserRouter([
@@ -25,8 +26,8 @@ export  const  routes = createBrowserRouter([
                         <CreateProduct/>
                     </>
                 ),
-                loader: Category.GetCategoriesTree
-            },
+                loader: Category.GetCategoriesTree},
+
             {
                 path: '/categories',
                 element: (
@@ -68,6 +69,11 @@ export  const  routes = createBrowserRouter([
             {
                 path: '/dashboard',
                 element:  <DashboardPage/>
+
+            },
+            {
+                path: '/test',
+                element:  <Categories/>
 
             },
             // {

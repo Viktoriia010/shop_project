@@ -62,6 +62,12 @@ const Menu = () => {
                     >
                         Contacts
                     </NavLink>
+                    <NavLink
+                        to="/test"
+                        className={linkClass}
+                    >
+                        Cat test
+                    </NavLink>
                 </div>
 
                 {/* Авторизація */}

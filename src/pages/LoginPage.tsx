@@ -24,6 +24,8 @@ export const LoginPage = ({ onRegister }: LoginPageProps) => {
                 method: 'POST',
                 body: JSON.stringify(data),
             });
+            console.log("STATUS:", response.status);
+            // console.log("RESPONSE:", await response.text());
             if (!response.ok) throw new Error('Login failed');
             const responseData  = await response.json();
             login(responseData .accessToken);

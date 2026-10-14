@@ -9,11 +9,11 @@ import {mapProductToCard} from "@/components/product/mapProductToCard.ts";
 import CategorySearchForm from "@/components/categories/CategorySearchForm.tsx";
 import Pagination from "@/components/another/Pagination.tsx";
 import {useLoaderData} from "react-router-dom";
+import {useAuth} from "@/hooks/useAuth.ts";
 
 const CategoriesList = () => {
-    // const URL = import.meta.env.VITE_PATH_TO_SERVER+import.meta.env.VITE_PATH_TO_API+'category'+'/tree'; //
     const categories = useLoaderData() as CategoryType[];
-    // const { categories,setCategories } = useCategories();
+    const { isAdmin, isModerator } = useAuth();
 
     const [currentCategories, setCurrentCategories] = useState<CategoryType[]>(categories);
     const [products, setProducts] = useState<ProductType[]>([]);
@@ -37,26 +37,18 @@ const CategoriesList = () => {
             setCurrentCategories(category.children);
             return;
         }
+        const endpoint = isAdmin || isModerator
+                ? `products/category/${category.id}`
+                : `products/category/${category.id}/active`;
 
         const response = await fetch(
-            `${import.meta.env.VITE_PATH_TO_SERVER}${import.meta.env.VITE_PATH_TO_API}products/category/${category.id}`
+            `${import.meta.env.VITE_PATH_TO_SERVER}${import.meta.env.VITE_PATH_TO_API}${endpoint}`
         );
-
         const data: ProductType[] = await response.json();
 
         setProducts(data);
         setCurrentCategories([]);
     };
-
-    // useEffect(() => {
-    //     fetch(URL)
-    //         .then((res) => res.json())
-    //         .then((data: CategoryType[]) => {
-    //             setCategories(data);
-    //             setCurrentPage(1);
-    //             setCurrentCategories(data);
-    //         });
-    // }, []);
 
     if (currentCategories.length === 0 && products.length === 0  &&
         searchResults.length === 0) {
@@ -105,6 +97,7 @@ const CategoriesList = () => {
                         <ProductCard
                             key={product.id}
                             product={mapProductToCard(product)}
+                            isStaff={isAdmin || isModerator}
                         />
                     ))}
                 </div>

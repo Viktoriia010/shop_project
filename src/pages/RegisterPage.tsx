@@ -24,13 +24,6 @@ export const RegisterPage = ({ onRegister }: LoginPageProps) => {
 
 
     const onSubmit: SubmitHandler<RegisterFormData> = async (data) =>{
-        // e.preventDefault();
-        //
-        // if (password !== confirmPassword) {
-        //     alert('Паролі не співпадають');
-        //     return;
-        // }
-
         try {
             const response = await customFetch('Auth/register', {
                 method: 'POST',
@@ -44,11 +37,12 @@ export const RegisterPage = ({ onRegister }: LoginPageProps) => {
                 throw new Error('Registration failed');
             }
 
-            alert('Реєстрація успішна! Тепер увійдіть у свій акаунт.');
+            alert('Реєстрація успішна!');
 
-            navigate('/login');
+            navigate('/dashboard');
         } catch (err) {
             alert('Помилка реєстрації');
+            console.error(err);
         }
     };
 

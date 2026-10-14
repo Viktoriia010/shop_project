@@ -4,7 +4,7 @@ const products: ProductCardType[] = [
     {
         id: 1,
         title: "Бездротові навушники-вкладиші",
-        image: "https://sony.scene7.com/is/image/sonyglobalsolutions/WF-1000XM6(E6)_Platinum%20Silver?$primaryshotPreset$&fmt=png-alpha",
+        image: "https://i.citrus.world/uploads/%D0%B4%D0%BB%D1%8F%20%D1%81%D0%BC%D0%B5%D0%B6%D0%BD%D1%8B%D1%85/airpods.webp",
         price: 2500,
         discountPercent: 10,
         liked: false,

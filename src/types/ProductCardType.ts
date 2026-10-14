@@ -8,5 +8,6 @@ export type ProductCardType = {
     liked: boolean,
     rating: number,
     reviewsNumber: number,
+    isActive: boolean,
 }
 

@@ -1,39 +1,41 @@
-import {type Dispatch, type SetStateAction, useRef, useState} from "react";
+import { useRef, useState} from "react";
 import type {FormEvent} from "react";
 import type {ProductCardType} from "@/types/ProductCardType.ts";
 
 type Props = {
     products: ProductCardType[];
-    setFiltered: Dispatch<SetStateAction<ProductCardType[]>>;
+    onSearch: (value: string) => void;
 };
 
-const SearchForm = ({ products, setFiltered }: Props) =>{
+const SearchForm = ({ products, onSearch  }: Props) =>{
     const [text, setText] = useState("");
     const inputRef = useRef<HTMLInputElement>(null);
 
-    function searchProducts(e: FormEvent<HTMLFormElement>){
+    function searchProducts(e: FormEvent<HTMLFormElement>) {
         e.preventDefault();
 
-        const value = inputRef.current?.value.trim().toLowerCase();
+        const value = inputRef.current?.value.trim().toLowerCase() ?? "";
+
+        onSearch(value);
+
         if (!value) {
-            setFiltered(products);
             setText("");
             return;
         }
 
-        const res = products.filter((product) =>
+        const found = products.some((product) =>
             product.title.toLowerCase().includes(value)
         );
-        if (res.length === 0){
-            setText(`Результати пошуку для "${value}". Знайдено товарів 0`);
-        }
-        else {
+
+        if (!found) {
+            setText(
+                `Результати пошуку для "${value}". Знайдено товарів 0`
+            );
+        } else {
             setText("");
         }
-        console.log(res);
-        setFiltered(res);
-
     }
+
 
     return (
         <div>
